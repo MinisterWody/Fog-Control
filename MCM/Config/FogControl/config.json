@@ -1,0 +1,452 @@
+{
+  "modName": "FogControl",
+  "displayName": "Fog Control",
+  "minMcmVersion": 2,
+  "content": [
+    {
+      "text": "General",
+      "type": "section"
+    },
+    {
+      "id": "bEnabled:General",
+      "text": "Enable Mod",
+      "type": "switcher",
+      "help": "Master switch. Off leaves Bethesda-resolved fog untouched.",
+      "valueOptions": {
+        "sourceType": "ModSettingBool"
+      }
+    },
+    {
+      "id": "iSkyLitInteriorPolicy:General",
+      "text": "Sky-Lit Interior Policy",
+      "type": "stepper",
+      "help": "Controls which profile is used for interior CELLs that show or use sky lighting. Default: Interior Profile.",
+      "valueOptions": {
+        "sourceType": "ModSettingInt",
+        "options": [
+          "Bypass",
+          "Exterior Profile",
+          "Interior Profile"
+        ]
+      }
+    },
+    {
+      "text": "Weather Filtering",
+      "type": "section"
+    },
+    {
+      "id": "bPleasant:Weather",
+      "text": "Pleasant",
+      "type": "switcher",
+      "help": "Apply the Exterior profile to Bethesda Pleasant weather.",
+      "valueOptions": {
+        "sourceType": "ModSettingBool"
+      }
+    },
+    {
+      "id": "bCloudy:Weather",
+      "text": "Cloudy",
+      "type": "switcher",
+      "help": "Apply the Exterior profile to Bethesda Cloudy weather.",
+      "valueOptions": {
+        "sourceType": "ModSettingBool"
+      }
+    },
+    {
+      "id": "bRainy:Weather",
+      "text": "Rainy",
+      "type": "switcher",
+      "help": "Apply the Exterior profile to Bethesda Rainy weather.",
+      "valueOptions": {
+        "sourceType": "ModSettingBool"
+      }
+    },
+    {
+      "id": "bSnow:Weather",
+      "text": "Snow",
+      "type": "switcher",
+      "help": "Apply the Exterior profile to Bethesda Snow weather.",
+      "valueOptions": {
+        "sourceType": "ModSettingBool"
+      }
+    },
+    {
+      "text": "Diagnostics",
+      "type": "section"
+    },
+    {
+      "id": "iDebugLog:General",
+      "text": "Debug Log",
+      "type": "stepper",
+      "help": "Off writes no Fog Control diagnostics. Errors writes startup, compatibility, qualification and failures. Verbose also records live setting changes.",
+      "valueOptions": {
+        "sourceType": "ModSettingInt",
+        "options": [
+          "Off",
+          "Errors",
+          "Verbose"
+        ]
+      }
+    }
+  ],
+  "pages": [
+    {
+      "pageDisplayName": "Exterior Fog",
+      "content": [
+        {
+          "text": "Control",
+          "type": "section"
+        },
+        {
+          "id": "bExteriorEnabled:General",
+          "text": "Enable",
+          "type": "switcher",
+          "help": "Enable this fog profile.",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "groupControl": 1
+        },
+        {
+          "text": "Main Fog",
+          "type": "section",
+          "groupCondition": 1
+        },
+        {
+          "id": "fNearOffset:Exterior",
+          "text": "Fog Start",
+          "type": "slider",
+          "help": "Offsets Bethesda’s resolved fog start. 0 preserves Bethesda; positive moves the start farther away, negative brings it closer.",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": -250000,
+            "max": 250000,
+            "step": 500,
+            "formatString": "{0}"
+          },
+          "groupCondition": 1
+        },
+        {
+          "id": "fFarOffset:Exterior",
+          "text": "Fog End",
+          "type": "slider",
+          "help": "Offsets only the final fog end after Fog Distance is applied. 0 preserves the validated Fog Distance result; positive moves the end farther away, negative brings it closer.",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": -250000,
+            "max": 250000,
+            "step": 500,
+            "formatString": "{0}"
+          },
+          "groupCondition": 1
+        },
+        {
+          "id": "fFogLengthMultiplier:Exterior",
+          "text": "Fog Distance",
+          "type": "slider",
+          "help": "Scales Bethesda’s resolved fog span (Far − Near). 1.00x preserves the authored span; lower values shorten it, higher values extend it.",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0.1,
+            "max": 4.0,
+            "step": 0.05,
+            "formatString": "{2}x"
+          },
+          "groupCondition": 1
+        },
+        {
+          "id": "fFogBuildup:Exterior",
+          "text": "Fog Buildup",
+          "type": "slider",
+          "help": "Biases where fog builds inside the Start→End span by adjusting Bethesda’s Power exponent. 0 preserves Bethesda.",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": -100.0,
+            "max": 100.0,
+            "step": 5.0,
+            "formatString": "{0}"
+          },
+          "groupCondition": 1
+        },
+        {
+          "text": "Distance Shaping",
+          "type": "section",
+          "groupCondition": 1
+        },
+        {
+          "id": "fFogCapEffect:Exterior",
+          "text": "Midrange Fog Cap",
+          "type": "slider",
+          "help": "Controls Bethesda’s midrange fog cap effect. 1.00x preserves Bethesda; 0 removes the cap effect.",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0.0,
+            "max": 4.0,
+            "step": 0.05,
+            "formatString": "{2}x"
+          },
+          "groupCondition": 1
+        },
+        {
+          "text": "Height Fog",
+          "type": "section",
+          "groupCondition": 1
+        },
+        {
+          "id": "fHeightDensityEffect:Exterior",
+          "text": "Vertical Fog Effect",
+          "type": "slider",
+          "help": "Controls the strength of Bethesda’s height-dependent density difference. 1.00x preserves Bethesda.",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0.0,
+            "max": 4.0,
+            "step": 0.05,
+            "formatString": "{2}x"
+          },
+          "groupCondition": 1
+        },
+        {
+          "text": "Height Shaping",
+          "type": "section",
+          "groupCondition": 1
+        },
+        {
+          "id": "fHeightMidOffset:Exterior",
+          "text": "Near Height Center",
+          "type": "slider",
+          "help": "Moves the near-distance vertical fog transition up or down in world Z.",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": -100000,
+            "max": 100000,
+            "step": 250,
+            "formatString": "{0}"
+          },
+          "groupCondition": 1
+        },
+        {
+          "id": "fHeightRangeMultiplier:Exterior",
+          "text": "Near Height Width",
+          "type": "slider",
+          "help": "Scales the near-distance vertical transition width. 1.00x preserves Bethesda.",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0.1,
+            "max": 4.0,
+            "step": 0.05,
+            "formatString": "{2}x"
+          },
+          "groupCondition": 1
+        },
+        {
+          "id": "fFarHeightMidOffset:Exterior",
+          "text": "Far Height Center",
+          "type": "slider",
+          "help": "Moves the far-distance vertical fog transition up or down in world Z.",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": -100000,
+            "max": 100000,
+            "step": 250,
+            "formatString": "{0}"
+          },
+          "groupCondition": 1
+        },
+        {
+          "id": "fFarHeightRangeMultiplier:Exterior",
+          "text": "Far Height Width",
+          "type": "slider",
+          "help": "Scales the far-distance vertical transition width. 1.00x preserves Bethesda.",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0.1,
+            "max": 4.0,
+            "step": 0.05,
+            "formatString": "{2}x"
+          },
+          "groupCondition": 1
+        }
+      ]
+    },
+    {
+      "pageDisplayName": "Interior Fog",
+      "content": [
+        {
+          "text": "Control",
+          "type": "section"
+        },
+        {
+          "id": "bInteriorEnabled:General",
+          "text": "Enable",
+          "type": "switcher",
+          "help": "Enable this fog profile.",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "groupControl": 1
+        },
+        {
+          "text": "Main Fog",
+          "type": "section",
+          "groupCondition": 1
+        },
+        {
+          "id": "fNearOffset:Interior",
+          "text": "Fog Start",
+          "type": "slider",
+          "help": "Offsets Bethesda’s resolved fog start. 0 preserves Bethesda; positive moves the start farther away, negative brings it closer.",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": -250000,
+            "max": 250000,
+            "step": 500,
+            "formatString": "{0}"
+          },
+          "groupCondition": 1
+        },
+        {
+          "id": "fFarOffset:Interior",
+          "text": "Fog End",
+          "type": "slider",
+          "help": "Offsets only the final fog end after Fog Distance is applied. 0 preserves the validated Fog Distance result; positive moves the end farther away, negative brings it closer.",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": -250000,
+            "max": 250000,
+            "step": 500,
+            "formatString": "{0}"
+          },
+          "groupCondition": 1
+        },
+        {
+          "id": "fFogLengthMultiplier:Interior",
+          "text": "Fog Distance",
+          "type": "slider",
+          "help": "Scales Bethesda’s resolved fog span (Far − Near). 1.00x preserves the authored span; lower values shorten it, higher values extend it.",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0.1,
+            "max": 4.0,
+            "step": 0.05,
+            "formatString": "{2}x"
+          },
+          "groupCondition": 1
+        },
+        {
+          "id": "fFogBuildup:Interior",
+          "text": "Fog Buildup",
+          "type": "slider",
+          "help": "Biases where fog builds inside the Start→End span by adjusting Bethesda’s Power exponent. 0 preserves Bethesda.",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": -100.0,
+            "max": 100.0,
+            "step": 5.0,
+            "formatString": "{0}"
+          },
+          "groupCondition": 1
+        },
+        {
+          "text": "Distance Shaping",
+          "type": "section",
+          "groupCondition": 1
+        },
+        {
+          "id": "fFogCapEffect:Interior",
+          "text": "Midrange Fog Cap",
+          "type": "slider",
+          "help": "Controls Bethesda’s midrange fog cap effect. 1.00x preserves Bethesda; 0 removes the cap effect.",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0.0,
+            "max": 4.0,
+            "step": 0.05,
+            "formatString": "{2}x"
+          },
+          "groupCondition": 1
+        },
+        {
+          "text": "Height Fog",
+          "type": "section",
+          "groupCondition": 1
+        },
+        {
+          "id": "fHeightDensityEffect:Interior",
+          "text": "Vertical Fog Effect",
+          "type": "slider",
+          "help": "Controls the strength of Bethesda’s height-dependent density difference. 1.00x preserves Bethesda.",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0.0,
+            "max": 4.0,
+            "step": 0.05,
+            "formatString": "{2}x"
+          },
+          "groupCondition": 1
+        },
+        {
+          "text": "Height Shaping",
+          "type": "section",
+          "groupCondition": 1
+        },
+        {
+          "id": "fHeightMidOffset:Interior",
+          "text": "Near Height Center",
+          "type": "slider",
+          "help": "Moves the near-distance vertical fog transition up or down in world Z.",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": -100000,
+            "max": 100000,
+            "step": 250,
+            "formatString": "{0}"
+          },
+          "groupCondition": 1
+        },
+        {
+          "id": "fHeightRangeMultiplier:Interior",
+          "text": "Near Height Width",
+          "type": "slider",
+          "help": "Scales the near-distance vertical transition width. 1.00x preserves Bethesda.",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0.1,
+            "max": 4.0,
+            "step": 0.05,
+            "formatString": "{2}x"
+          },
+          "groupCondition": 1
+        },
+        {
+          "id": "fFarHeightMidOffset:Interior",
+          "text": "Far Height Center",
+          "type": "slider",
+          "help": "Moves the far-distance vertical fog transition up or down in world Z.",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": -100000,
+            "max": 100000,
+            "step": 250,
+            "formatString": "{0}"
+          },
+          "groupCondition": 1
+        },
+        {
+          "id": "fFarHeightRangeMultiplier:Interior",
+          "text": "Far Height Width",
+          "type": "slider",
+          "help": "Scales the far-distance vertical transition width. 1.00x preserves Bethesda.",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0.1,
+            "max": 4.0,
+            "step": 0.05,
+            "formatString": "{2}x"
+          },
+          "groupCondition": 1
+        }
+      ]
+    }
+  ]
+}

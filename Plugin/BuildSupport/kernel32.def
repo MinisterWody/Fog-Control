@@ -1,0 +1,22 @@
+LIBRARY KERNEL32.dll
+EXPORTS
+    GetModuleHandleA
+    GetModuleFileNameA
+    VirtualProtect
+    VirtualQuery
+    ReadProcessMemory
+    FlushInstructionCache
+    GetCurrentProcess
+    CreateFileA
+    ReadFile
+    WriteFile
+    FlushFileBuffers
+    CloseHandle
+    CreateDirectoryA
+    GetPrivateProfileStringA
+    FindFirstChangeNotificationA
+    FindNextChangeNotification
+    FindCloseChangeNotification
+    WaitForSingleObject
+    Sleep
+    CreateThread
